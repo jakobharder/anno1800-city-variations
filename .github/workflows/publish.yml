@@ -2,6 +2,7 @@ on:
   push:
     tags:
       - "v*"
+      - "20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
 permissions:
   contents: write
 name: Publish
@@ -13,11 +14,15 @@ jobs:
       - uses: actions/checkout@v2
       - uses: actions/setup-node@v2
         with:
-          node-version: '16'
+          node-version: '22'
       - name: install dependencies
-        run: npm install .
+        run: npm ci
       - name: build mods
+        if: "!startsWith(github.ref, 'refs/tags/20')"
         run: npm run build
+      - name: build Diagonal Residences
+        if: startsWith(github.ref, 'refs/tags/20')
+        run: node node_modules/anno-modding-tools/out/buildmod.js mods/building-diagonal-residences/modinfo.json
       - name: package
         if: startsWith(github.ref, 'refs/tags/')
         run: npm run package
@@ -26,5 +31,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           draft: true
+          prerelease: ${{ startsWith(github.ref, 'refs/tags/20') }}
           body:
           files: ./out/*.zip

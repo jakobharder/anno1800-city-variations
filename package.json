@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "anno-modding-tools": "https://github.com/anno-mods/vscode-anno/releases/download/v2.3.0/anno-modding-tools-2.3.0.tgz"
+    "anno-modding-tools": "https://github.com/anno-mods/vscode-anno/releases/download/v2.4.0/anno-modding-tools-2.4.0.tgz"
   },
   "scripts": {
     "build": "node node_modules/anno-modding-tools/out/buildmod.js mods/**/modinfo.json",

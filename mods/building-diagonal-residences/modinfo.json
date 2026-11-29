@@ -1,5 +1,6 @@
 {
-  "Version": "1.10.1",
+  "Anno": 7,
+  "Version": "1.10.2",
   "ModID": "jakob_diagonal_residences",
   "ModioResourceId": 2816085,
   "ModDependencies": [
@@ -13,9 +14,12 @@
   "DeprecateIds": [
     "jakob_diagonal_residences_jje"
   ],
-  "bundle": [
-    "../../sub/jakob-diagonal-ornaments"
-  ],
+  "Development": {
+    "Bundle": [
+      "https://github.com/anno-mods/shared-jakob/releases/download/v4.9.4/decals-city-jakob.zip",
+      "../../sub/diagonal-ornaments-jakob"
+    ]
+  },
   "Category": {
     "Chinese": "建筑",
     "English": "Building"

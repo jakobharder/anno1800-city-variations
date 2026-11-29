@@ -1,36 +1,31 @@
+name: Publish
 on:
   push:
     tags:
       - "v*"
-      - "20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+      - "diagonal-ornaments-v*"
 permissions:
   contents: write
-name: Publish
-
 jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: install dependencies
-        run: npm ci
-      - name: build mods
-        if: "!startsWith(github.ref, 'refs/tags/20')"
+          cache: npm
+      - run: npm ci
+      - name: Build City Variations and ornaments
+        if: "!startsWith(github.ref_name, 'diagonal-ornaments-v')"
         run: npm run build
-      - name: build Diagonal Residences
-        if: startsWith(github.ref, 'refs/tags/20')
-        run: node node_modules/anno-modding-tools/out/buildmod.js mods/building-diagonal-residences/modinfo.json
-      - name: package
-        if: startsWith(github.ref, 'refs/tags/')
-        run: npm run package
-      - name: release
-        uses: softprops/action-gh-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Build standalone ornaments
+        if: startsWith(github.ref_name, 'diagonal-ornaments-v')
+        run: npm run build:ornaments
+      - run: npm run package
+      - uses: softprops/action-gh-release@v2
         with:
           draft: true
-          prerelease: ${{ startsWith(github.ref, 'refs/tags/20') }}
-          body:
+          prerelease: ${{ startsWith(github.ref_name, '20') }}
           files: ./out/*.zip
+          fail_on_unmatched_files: true

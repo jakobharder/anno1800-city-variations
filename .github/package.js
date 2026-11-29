@@ -1,53 +1,20 @@
-const child_process = require('child_process');
-const path = require('path');
-const glob = require('glob');
-const fs = require('fs');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 
-function readMeta(filePath) {
-  const modinfo = JSON.parse(fs.readFileSync(filePath));
-  return {
-    name: modinfo.ModName.English.replace(' (Jakob)', '').replace(/ /g, '-').replace(',', '').replace('\'', ''),
-    // folder: `[${modinfo.Category.English}] ${modinfo.ModName.English}`,
-    path: path.dirname(filePath),
-    version: modinfo.Version,
-    id: modinfo.ModID,
-    dependencies: modinfo.ModDependencies
-  }
+const idsToPackage = new Set(["jakob-city-variations", "jakob-diagonal-ornaments", "jakob_street_skins", "disable-fertilities-jakob", "disable-street-jakob", "disable-railway-jakob"]);
+const out = path.resolve('out');
+let count = 0;
+for (const folder of fs.readdirSync(out, { withFileTypes: true })) {
+  if (!folder.isDirectory()) continue;
+  const metadata = path.join(out, folder.name, 'modinfo.json');
+  if (!fs.existsSync(metadata)) continue;
+  const mod = JSON.parse(fs.readFileSync(metadata, 'utf8'));
+  if (!idsToPackage.has(mod.ModID)) continue;
+  const name = mod.ModName.English.replace(' (Jakob)', '').replace(/ /g, '-').replace(/[,']/g, '');
+  const archive = path.join(out, `${name}-${mod.Version}.zip`);
+  console.log(`Package ${path.basename(archive)}`);
+  execFileSync('tar', ['-ca', '-f', archive, '-C', out, folder.name], { stdio: 'inherit' });
+  count++;
 }
-
-function copyFolderSync(source, target) {
-  if (!fs.existsSync(target)) {
-    fs.mkdirSync(target);
-  }
-
-  fs.readdirSync(source).forEach((file) => {
-    const sourcePath = path.join(source, file);
-    const targetPath = path.join(target, file);
-
-    if (fs.statSync(sourcePath).isDirectory()) {
-      copyFolderSync(sourcePath, targetPath);
-    } else {
-      fs.copyFileSync(sourcePath, targetPath);
-    }
-  });
-}
-
-const idsToPackage = [
-  "jakob-city-variations",
-  "jakob_diagonal_residences",
-  "jakob_street_skins",
-  "disable-fertilities-jakob",
-  "disable-street-jakob",
-  "disable-railway-jakob"
-];
-
-const modsToPackage = glob.sync("./out/*/modinfo.json")
-  .map(e => readMeta(e))
-  .filter(e => idsToPackage.indexOf(e.id) >= 0);
-
-for (mod of modsToPackage) {
-  console.log(`Package ${mod.name}-${mod.version}.zip`);
-
-  child_process.execSync(
-    `tar -ca -f ${path.join(process.cwd(), `out/${mod.name}-${mod.version}.zip`)} -C ${path.join(process.cwd(), path.dirname(mod.path))} "${path.basename(mod.path)}"`);
-}
+if (!count) throw new Error('No built mods to package; run the build first.');

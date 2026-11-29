@@ -42,23 +42,10 @@ You can add the mod to an existing save game without any drawbacks.
 - Diagonal enclosed greenery on plaza and stone pavement
 - Skins with diagonal and other corner variations for fences and park paths
 
-## `Diagonal Residences (Jakob)`
+## Diagonal Residences
 
-![](./doc/diagonal.jpg)
-
-### Buildings
-
-- Diagonal and narrow 3x1 engineers + 3 custom roof skins
-- Diagonal and narrow 3x1 investors + 4 custom roof skins
-- Vibrant Cities skins are supported
-- Additionally, skins matching jje1000's red tile roof buildings for engineers
-
-### Ornaments
-
-- Diagonal enclosed greenery on plaza and stone pavement
-- Skins with diagonal and other corner variations for fences and park paths
-
-You might be interested in [jje1000's Diagonal Roads](https://www.nexusmods.com/anno1800/mods/164) as well.
+Diagonal Residences is maintained and released from [anno1800-diagonal-residences](https://github.com/jakobharder/anno1800-diagonal-residences).
+Diagonal ornaments remain in this repository and are bundled by both mods.
 
 ## `Improved Streets (Jakob)`
 
@@ -97,3 +84,10 @@ Easiest way to contact is @jakob in the modding discord (or Annoverse).
 - HeroOfOlympus, Aveneger432 for Polish translations
 - darknesswei for Chinese translation
 - mfuegar for Spanish translations
+
+## Standalone diagonal ornaments
+
+Ornament sources live in `sub/diagonal-ornaments-jakob`.
+Run `npm ci`, `npm run build:ornaments`, and `npm run package` on Windows to build a standalone ZIP.
+Push a `diagonal-ornaments-v<Version>` tag matching its modinfo version to create a draft ornaments release.
+Publish that release before updating the pinned bundle URL in Diagonal Residences.

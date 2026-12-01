@@ -2,8 +2,20 @@ name: Build and publish
 on:
   pull_request:
     branches: [main]
+    paths:
+      - "mods/**"
+      - "sub/**"
+      - "shared/**"
+      - "external/**"
+      - ".github/workflows/main.yml"
   push:
     branches: [main]
+    paths:
+      - "mods/**"
+      - "sub/**"
+      - "shared/**"
+      - "external/**"
+      - ".github/workflows/main.yml"
     tags: ["v*"]
   release:
     types: [released]

@@ -47,22 +47,10 @@ You can add the mod to an existing save game without any drawbacks.
 Diagonal Residences is maintained and released from [anno1800-diagonal-residences](https://github.com/jakobharder/anno1800-diagonal-residences).
 Diagonal ornaments remain in this repository and are bundled by both mods.
 
-## `Improved Streets (Jakob)`
+## Improved Streets
 
-![](./doc/improved-streets.jpg)
-
-Replaces railroads and NW streets with more fitting textures.
-
-### Textures
-
-- More sandy NW stone street
-- Wider railway texture to fit both cities and rural areas
-
-## `Improved Poles (Jakob)`
-
-![](./doc/electric-wires.jpg)
-
-Replaces electric wires and poles with lighter, less distracting models.
+Improved Streets and its optional Disable mods are maintained and released from
+[anno1800-improved-streets](https://github.com/jakobharder/anno1800-improved-streets).
 
 ## Build and Modify Yourself
 

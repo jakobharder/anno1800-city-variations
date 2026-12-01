@@ -66,8 +66,7 @@ Replaces electric wires and poles with lighter, less distracting models.
 
 ## Build and Modify Yourself
 
-The mods are made with the [Modding Tools for Anno](https://marketplace.visualstudio.com/items?itemName=JakobHarder.anno-modding-tools) extension for [VS Code](https://code.visualstudio.com/).
-Install the plugin, open a mod folder and press `F1` and choose `Build Anno Mod`.
+The mods are built with [Anno Mod Build](https://github.com/jakobharder/anno-mod-build).
 
 ## Translations
 
@@ -84,10 +83,3 @@ Easiest way to contact is @jakob in the modding discord (or Annoverse).
 - HeroOfOlympus, Aveneger432 for Polish translations
 - darknesswei for Chinese translation
 - mfuegar for Spanish translations
-
-## Standalone diagonal ornaments
-
-Ornament sources live in `sub/diagonal-ornaments-jakob`.
-Run `npm ci`, `npm run build:ornaments`, and `npm run package` on Windows to build a standalone ZIP.
-Push a `diagonal-ornaments-v<Version>` tag matching its modinfo version to create a draft ornaments release.
-Publish that release before updating the pinned bundle URL in Diagonal Residences.

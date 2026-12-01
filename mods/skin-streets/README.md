@@ -27,8 +27,10 @@ You can use the following mods to disable features:
 
 ## Changes
 
-### 2.0
+### 2.0.2
 
-- 2.0.2: fixed compatibility issue with `MuggenTours_MU`
+- fixed compatibility issue with `MuggenTours_MU`
+
+### 2.0
 - merged with `Eletric Poles` mod
 - support for railway and street disable mods

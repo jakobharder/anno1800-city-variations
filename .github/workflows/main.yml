@@ -1,0 +1,46 @@
+name: Build and publish
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+  release:
+    types: [released]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name != 'release'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jakobharder/anno-mod-build@v1
+        with:
+          mods: "mods/**/modinfo.json"
+          shared: "shared/**/modinfo.json"
+          package: ${{ github.ref_type == 'tag' }}
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type != 'tag'
+        with:
+          name: built-mods
+          path: out/
+          if-no-files-found: error
+      - uses: softprops/action-gh-release@v2
+        if: github.ref_type == 'tag'
+        with:
+          draft: true
+          files: ./out/*.zip
+          fail_on_unmatched_files: true
+  modio:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: modio-${{ github.event.release.id }}
+      cancel-in-progress: false
+    steps:
+      - uses: jakobharder/anno-modio-upload@v1
+        with:
+          modio-token: ${{ secrets.MODIO_TOKEN }}
